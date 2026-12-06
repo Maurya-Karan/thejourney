@@ -112,6 +112,13 @@ const testimonials = [
 
 const projects = [
   {
+    name: "Unfoldex: Unfoldex — Instant Multi-Folder Preview for Windows File Explorer",
+    description:
+      "Unfoldex is a lightweight, native folder preview utility that works like Quick Look for folders. Highlight one or more folders in Windows File Explorer, press Ctrl + Shift + Space, and instantly browse their contents side-by-side in a clean, scrollable overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today with macOS (Finder) and Linux support planned for future releases.",
+    image: null,
+    source_code_link: "https://github.com/Maurya-Karan/Unfoldex",
+  },
+  {
     name: "Distinx: Distinguishability based Structural log parsing for anomaly detection",
     description:
       "A high-performance framework built in Go. It utilizes Longest Common Subsequence (LCS) algorithms and a Semantic Guard to dynamically structure, analyze, and monitor unstructured log streams, leveraging Isolation Forest algorithms for optimized anomaly detection.",
