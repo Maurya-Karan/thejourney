@@ -30,7 +30,9 @@ import linkedin from "./company/linkedin.png";
 import email from "./company/email.png";
 import karan from "./karan3.webp";
 import aws from "./tech/aws.webp";
+import unimage from "./company/unimage.png";
 export {
+  unimage,
   linux,
   aws,
   postgresql,

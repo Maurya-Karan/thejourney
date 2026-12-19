@@ -4,7 +4,14 @@ import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
-const ProjectCard = ({ index, name, description, image, source_code_link }) => {
+const ProjectCard = ({
+  index,
+  name,
+  description,
+  image,
+  weblink,
+  source_code_link,
+}) => {
   // Brutalist solid colors for missing images
   const fallbackColors = [
     "bg-[#facc15]",
@@ -18,13 +25,10 @@ const ProjectCard = ({ index, name, description, image, source_code_link }) => {
 
   return (
     <motion.div
+      id={`${weblink.charAt(0) === "#" ? weblink.slice(1) : index}`}
       variants={fadeIn("up", "spring", index * 0.5, 0.75)}
       className={`flex ${isFeatured ? "w-full" : "w-full lg:w-[calc(50%-1rem)]"}`}
     >
-      {/* Replaced <Tilt> with a stark, strict 2D container.
-        THE ANIMATION: Uses 'group' and aggressive group-hover utility classes to snap the card up/left,
-        extending the shadow heavily to simulate physically pulling a hardware rack.
-      */}
       <div
         className={`group relative bg-white border-4 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] md:shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] rounded-xl p-6 sm:p-8 flex flex-col w-full h-full transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-3 hover:-translate-x-3 hover:shadow-[10px_10px_0px_0px_rgba(15,23,42,1)] md:hover:shadow-[20px_20px_0px_0px_rgba(15,23,42,1)]  ${isFeatured ? "lg:flex-row lg:gap-8" : ""}`}
       >
@@ -75,23 +79,29 @@ const ProjectCard = ({ index, name, description, image, source_code_link }) => {
         <div
           className={`mt-6 flex flex-col flex-grow ${isFeatured ? "lg:w-1/2 lg:mt-0 justify-center" : ""}`}
         >
-          <div className="flex items-center gap-3 mb-4">
-            {/* Featured badge turns black on hover */}
-            {isFeatured && (
-              <span className="px-2 py-1 bg-red-500 text-white text-[10px] font-black uppercase tracking-widest border-2 border-slate-900 group-hover:bg-slate-900 transition-colors duration-300">
-                Featured
-              </span>
-            )}
+          <a
+            href={weblink}
+            className={` ${weblink.charAt(0) === "#" ? "cursor-internal" : "cursor-external"} `}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              {/* Featured badge turns black on hover */}
+              {isFeatured && (
+                <span className="px-2 py-1 bg-red-500 text-white text-[10px] font-black uppercase tracking-widest border-2 border-slate-900 group-hover:bg-slate-900 transition-colors duration-300">
+                  Featured
+                </span>
+              )}
 
-            {/* Title underlines in Red on hover */}
-            <h3 className="text-slate-900 font-black text-2xl sm:text-3xl uppercase tracking-tight inline-block border-b-4 border-slate-900 pb-1 group-hover:border-red-500 transition-colors duration-300">
-              {name}
-            </h3>
-          </div>
+              {/* Title underlines in Red on hover */}
 
-          <p className="text-slate-700 font-bold text-sm sm:text-base leading-relaxed flex-grow group-hover:text-slate-900 transition-colors duration-300">
-            {description}
-          </p>
+              <h3 className="text-slate-900 font-black text-2xl sm:text-3xl uppercase tracking-tight inline-block border-b-4 border-slate-900 pb-1 group-hover:border-red-500 transition-colors duration-300">
+                {name}
+              </h3>
+            </div>
+
+            <p className="text-slate-700 font-bold text-sm sm:text-base leading-relaxed flex-grow group-hover:text-slate-900 transition-colors duration-300">
+              {description}
+            </p>
+          </a>
         </div>
       </div>
     </motion.div>

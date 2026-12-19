@@ -24,6 +24,7 @@ import {
   nextjs,
   aws,
   mysql,
+  unimage,
 } from "../assets";
 
 export const navLinks = [
@@ -37,7 +38,7 @@ const services = [
   {
     title: "Systems & Backend Architecture",
     description:
-      "Designing high-performance, concurrent infrastructure and anomaly detection frameworks in Go and Java.",
+      "Designing high-performance, concurrent infrastructure frameworks in Go and Java.",
     accent: "bg-[#3b82f6]", // Blue
   },
   {
@@ -106,16 +107,15 @@ const contacts = [
   },
 ];
 
-const testimonials = [
-  /* ... (Keep your existing testimonials here) ... */
-];
+const testimonials = [/* ... (Keep your existing testimonials here) ... */];
 
 const projects = [
   {
-    name: "Unfoldex: Unfoldex — Instant Multi-Folder Preview for Windows File Explorer",
+    name: "Unfoldex | Instant Multi-Folder Preview for Windows",
     description:
-      "Unfoldex is a lightweight, native folder preview utility that works like Quick Look for folders. Highlight one or more folders in Windows File Explorer, press Ctrl + Shift + Space, and instantly browse their contents side-by-side in a clean, scrollable overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today with macOS (Finder) and Linux support planned for future releases.",
-    image: null,
+      "Unfoldex is a lightweight, native folder preview utility that works like Quick Look for folders. Highlight one or more folders in Windows File Explorer, press Ctrl + Shift + Space, and instantly browse their contents side-by-side in a clean, scrollable overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today.",
+    image: unimage,
+    weblink: "https://unfoldex.mauryakaran.com",
     source_code_link: "https://github.com/Maurya-Karan/Unfoldex",
   },
   {
@@ -123,13 +123,15 @@ const projects = [
     description:
       "A high-performance framework built in Go. It utilizes Longest Common Subsequence (LCS) algorithms and a Semantic Guard to dynamically structure, analyze, and monitor unstructured log streams, leveraging Isolation Forest algorithms for optimized anomaly detection.",
     image: null,
-    source_code_link: "https://github.com/Maurya-Karan/LogParser",
+    weblink: "#distinx",
+    source_code_link: "https://github.com/Maurya-Karan/Distinx",
   },
   {
     name: "Food Sharing Platform (MERN + AI)",
     description:
       "A full-stack platform seamlessly connecting food donors with recipients. Features secure authentication, real-time inventory updates, and integrates the Google GenAI API to generate dynamic recipe suggestions from uploaded inventory images.",
     image: null,
+    weblink: "#fspro",
     source_code_link: "https://github.com/Maurya-Karan/FSPro",
   },
   {
@@ -137,6 +139,7 @@ const projects = [
     description:
       "A custom word count command-line utility architected in Java. Features optimized string processing to rapidly handle multi-gigabyte text files with minimal memory overhead, maximizing execution speed and architectural efficiency.",
     image: null,
+    weblink: "#wordcount",
     source_code_link: "https://github.com/Maurya-Karan/SystemTools",
   },
   {
@@ -144,6 +147,7 @@ const projects = [
     description:
       "A multithreaded web crawler constructed using Java and Jsoup. Built to successfully extract, clean, and structure hierarchical web data while strictly adhering to robots.txt policies and minimizing data acquisition latency.",
     image: null,
+    weblink: "#webcrawler",
     source_code_link: "https://github.com/Maurya-Karan/WebCrawl",
   },
 ];
